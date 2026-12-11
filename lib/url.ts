@@ -95,5 +95,6 @@ function isPrivateIp(ip: string): boolean {
     }
     return true;
   }
-  return false;
+  // Deprecated IPv4-compatible (::a.b.c.d -> ::7f00:1) and NAT64 (64:ff9b::/96) can embed any IPv4.
+  return ip.startsWith("::") || ip.startsWith("64:ff9b:");
 }
