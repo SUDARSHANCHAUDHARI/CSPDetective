@@ -17,7 +17,7 @@ Inspect a URL's HTTP response headers — with the security-relevant ones (`Cont
 ## What's in this MVP
 
 - `app/page.tsx` — single-page UI: URL input, "Inspect" button, sortable headers table, security headers tinted green
-- `app/api/headers/route.ts` — server-side GET `/api/headers?url=…` that fetches the target URL and returns its response headers as JSON
+- `functions/api/headers.ts` — Cloudflare Pages Function serving GET `/api/headers?url=…`: fetches the target URL and returns its response headers as JSON
 - `lib/url.ts` — pure `validateTargetUrl()` helper enforcing http(s)-only (SSRF guard against `file:`, `javascript:`, `ftp:`, etc.)
 - 10-second fetch timeout via `AbortController`
 - Tailwind for styling, ESLint + TypeScript strict, Vitest
@@ -26,15 +26,19 @@ Inspect a URL's HTTP response headers — with the security-relevant ones (`Cont
 
 ```bash
 pnpm install
-pnpm dev
+pnpm build
+npx wrangler pages dev out
 ```
 
-Open <http://localhost:3000>, paste a URL, click Inspect.
+Open <http://localhost:8788>, paste a URL, click Inspect.
+
+The `/api/headers` endpoint is a Cloudflare Pages Function, so only `wrangler pages dev` serves it.
+`pnpm dev` runs the UI alone and Inspect returns 404. Re-run `pnpm build` after UI changes.
 
 ## Scripts
 
 ```bash
-pnpm dev          # dev server
+pnpm dev          # UI-only dev server (no /api/headers)
 pnpm build        # production build
 pnpm lint         # ESLint
 pnpm typecheck    # tsc --noEmit (strict)
