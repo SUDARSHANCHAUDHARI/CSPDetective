@@ -59,6 +59,8 @@ describe("validateTargetUrl", () => {
       "http://[::ffff:127.0.0.1]",
       "http://[fd00::1]",
       "http://[fe80::1]",
+      "http://[::127.0.0.1]",
+      "http://[64:ff9b::a9fe:a9fe]",
       "http://localhost",
       "http://printer.local",
       "http://metadata.google.internal",
