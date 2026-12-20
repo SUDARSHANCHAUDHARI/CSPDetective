@@ -61,10 +61,10 @@ Each of these is a separate, scoped piece of work to add on top of this scaffold
 
 ## Deployment
 
-No external dependencies, no environment variables, no database. Deployed on
-**Cloudflare Pages** as a static export (`npx next build` → `out`) plus one
-native Pages Function (`functions/api/headers.ts`, Web-APIs only — no
-`nodejs_compat` needed). Live at `cspdetective.sudarshantechlabs.com`.
+No external dependencies, no environment variables, no database. Served by
+the shared `web-sites` Cloudflare Worker: a static export (`npx next build` → `out`) plus one
+Pages Function (`functions/api/headers.ts`, Web-APIs only), compiled into the
+Worker. A push to `main` does not deploy: after a change, redeploy from the `stl-edge` repo. Live at `cspdetective.web.sudarshantechlabs.com`.
 
 ## License
 
