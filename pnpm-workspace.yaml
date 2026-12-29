@@ -1,0 +1,7 @@
+# next pins postcss at exactly 8.4.31, which is below the 8.5.23 fix for its four open
+# advisories. Bounded to the 8.x line so a future major cannot arrive silently.
+#
+# Overrides live here rather than in a package.json "pnpm" block: that block silently
+# discards this whole file, so putting them here keeps the two from ever conflicting.
+overrides:
+  postcss: '^8.5.23'
